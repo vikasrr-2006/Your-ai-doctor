@@ -209,8 +209,6 @@ Add the following views to this section using their actual filenames:
 
 **Vikas R R**
 
-Final-Year BCA Project
-
 GitHub: [@vikasrr-2006](https://github.com/vikasrr-2006)
 
 **Project Repository:**  
