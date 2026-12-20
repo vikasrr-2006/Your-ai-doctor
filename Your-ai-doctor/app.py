@@ -5,31 +5,83 @@ import json
 import numpy as np
 import math
 
-# Import symptom mapper service
-from services.symptom_mapper import get_related_diseases, get_symptom_info, SYMPTOM_DISEASE_MAP
-
-# Get the base directory (where app.py is located)
+# The application source is nested one level below the shared templates and static assets.
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+PROJECT_DIR = os.path.dirname(BASE_DIR)
 
-app = Flask(__name__)
+
+def get_related_diseases(selected_symptoms, min_probability=0.25):
+    """Fallback symptom mapper used when the optional service module is unavailable."""
+    mapping_path = os.path.join(PROJECT_DIR, 'data', 'symptom_disease_map.json')
+    try:
+        with open(mapping_path, 'r') as mapping_file:
+            mapping_data = json.load(mapping_file)
+    except (OSError, json.JSONDecodeError):
+        return []
+
+    mappings = mapping_data.get('symptom_disease_mapping', {})
+    scores = {}
+    matched = {}
+
+    selected_set = set(selected_symptoms)
+    for base_symptom in selected_set:
+        for matched_symptom, disease in mappings.get(base_symptom, {}).items():
+            if matched_symptom in selected_set:
+                matched.setdefault(disease, set())
+                matched[disease].add(base_symptom)
+                matched[disease].add(matched_symptom)
+
+    for disease, symptoms in matched.items():
+        scores[disease] = len(symptoms)
+
+    if not scores:
+        return []
+
+    results = []
+    for disease, score in scores.items():
+        probability = round(min((score / len(selected_symptoms)) * 100, 100), 1)
+        if probability / 100 >= min_probability:
+            results.append({
+                'disease': disease,
+                'probability': probability,
+                'matched_symptoms': sorted(matched[disease]),
+                'is_critical': False
+            })
+
+    results.sort(key=lambda item: item['probability'], reverse=True)
+    return results
+
+
+def get_symptom_info(symptom_name):
+    return {'name': symptom_name}
+
+
+SYMPTOM_DISEASE_MAP = {}
+
+app = Flask(
+    __name__,
+    template_folder=os.path.join(PROJECT_DIR, 'templates'),
+    static_folder=os.path.join(PROJECT_DIR, 'static'),
+    static_url_path='/static'
+)
 
 # Configure for XAMPP proxy
 app.config['APPLICATION_ROOT'] = '/new help/Your AI Doctor'
 
 # Load ML models at startup
 MODEL_PATHS = {
-    'decision_tree': os.path.join(BASE_DIR, 'models', 'decision_tree.pkl'),
-    'random_forest': os.path.join(BASE_DIR, 'models', 'random_forest.pkl')
+    'decision_tree': os.path.join(PROJECT_DIR, 'models', 'decision_tree.pkl'),
+    'random_forest': os.path.join(PROJECT_DIR, 'models', 'random_forest.pkl')
 }
 
 # Load disease information
-DISEASE_DATA_PATH = os.path.join(BASE_DIR, 'data', 'disease_solutions.json')
+DISEASE_DATA_PATH = os.path.join(PROJECT_DIR, 'data', 'disease_solutions.json')
 
 # Load diagnostic testing matrix
-DIAGNOSTIC_MATRIX_PATH = os.path.join(BASE_DIR, 'data', 'diagnostic_testing_matrix.json')
+DIAGNOSTIC_MATRIX_PATH = os.path.join(PROJECT_DIR, 'data', 'diagnostic_testing_matrix.json')
 
 # Load doctor database
-DOCTOR_DATA_PATH = os.path.join(BASE_DIR, 'data', 'doctors_database.json')
+DOCTOR_DATA_PATH = os.path.join(PROJECT_DIR, 'data', 'doctors_database.json')
 
 # Predefined symptoms list (25 symptoms - full list for ML model compatibility)
 SYMPTOMS = [

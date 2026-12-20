@@ -2,6 +2,14 @@
    Your AI Doctor - PHC Dashboard Styles
    ================================================ */
 
+:root {
+    --primary-color: #198754;
+    --primary-dark: #146c43;
+    --primary-light: #20c997;
+    --secondary-color: #198754;
+    --accent-color: #84cc16;
+}
+
 /* Mode Toggle */
 .mode-toggle {
     display: flex;
@@ -484,5 +492,334 @@
     .triage-header {
         flex-direction: column;
         align-items: flex-start;
+    }
+}
+
+/* Modern dashboard treatment */
+body {
+    background:
+        radial-gradient(circle at 8% 12%, rgba(32, 201, 151, 0.09), transparent 24rem),
+        linear-gradient(180deg, #f5fbf7 0, #f8faf9 520px);
+}
+
+.navbar {
+    border-bottom: 1px solid rgba(25, 135, 84, 0.08);
+    backdrop-filter: blur(18px);
+}
+
+.hero.hero-small {
+    position: relative;
+    overflow: hidden;
+    background:
+        linear-gradient(135deg, rgba(20, 108, 67, 0.96), rgba(25, 135, 84, 0.88)),
+        linear-gradient(135deg, #146c43, #20c997);
+}
+
+.hero.hero-small::after {
+    content: "";
+    position: absolute;
+    width: 280px;
+    height: 280px;
+    right: -90px;
+    top: -170px;
+    border: 44px solid rgba(255, 255, 255, 0.08);
+    border-radius: 50%;
+}
+
+.hero.hero-small .container {
+    position: relative;
+    z-index: 1;
+}
+
+.hero.hero-small h1 {
+    font-size: clamp(1.75rem, 4vw, 2.35rem);
+}
+
+.main-content {
+    padding: 32px 0 48px;
+}
+
+.mode-toggle {
+    width: min(100%, 460px);
+    margin: 0 0 20px;
+    padding: 5px;
+    border: 1px solid #dfece5;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.92);
+    box-shadow: 0 10px 30px rgba(20, 108, 67, 0.08);
+}
+
+.mode-btn {
+    min-height: 44px;
+    border-radius: 10px;
+}
+
+.mode-btn.active {
+    background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+    box-shadow: 0 8px 18px rgba(20, 108, 67, 0.22);
+}
+
+.dashboard-grid {
+    align-items: start;
+    gap: 20px;
+}
+
+.panel,
+.result-section,
+.queue-section {
+    border: 1px solid rgba(25, 135, 84, 0.10);
+    border-radius: 18px;
+    box-shadow: 0 14px 40px rgba(21, 74, 47, 0.08);
+}
+
+.panel-header {
+    min-height: 58px;
+    padding: 14px 20px;
+    background: linear-gradient(135deg, #f7fcf9, #edf8f2);
+    border-bottom: 1px solid #dfeee6;
+    color: var(--primary-dark);
+}
+
+.panel-header h2 {
+    margin: 0;
+    font-size: 1rem;
+    letter-spacing: -0.01em;
+}
+
+.panel-header h2 i {
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    background: #ddf3e7;
+    color: var(--primary-color);
+}
+
+.patient-form {
+    gap: 18px;
+    padding: 20px;
+}
+
+.form-group {
+    gap: 8px;
+}
+
+.form-group label {
+    color: #44564d;
+    font-size: 0.82rem;
+    letter-spacing: 0.01em;
+}
+
+.form-group input,
+.form-group select,
+.referral-filters select {
+    min-height: 46px;
+    border: 1px solid #dbe7df;
+    border-radius: 10px;
+    background: #fbfdfc;
+    box-shadow: 0 1px 2px rgba(21, 74, 47, 0.02);
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.referral-filters select:focus {
+    border-color: var(--primary-light);
+    box-shadow: 0 0 0 4px rgba(32, 201, 151, 0.12);
+}
+
+.symptom-grid {
+    max-height: 310px;
+    gap: 8px;
+    padding: 10px;
+    border: 1px solid #e4eee8;
+    border-radius: 12px;
+    background: #f7faf8;
+}
+
+.symptom-checkbox {
+    min-height: 42px;
+    border: 1px solid #e3ebe6;
+    border-radius: 9px;
+    box-shadow: 0 2px 8px rgba(21, 74, 47, 0.025);
+}
+
+.symptom-checkbox:hover,
+.symptom-checkbox:has(input:checked) {
+    border-color: #97d6b7;
+    background: #edf8f2;
+    box-shadow: none;
+}
+
+.symptom-checkbox .checkmark {
+    width: 18px;
+    height: 18px;
+    border-radius: 5px;
+}
+
+.form-actions {
+    display: grid;
+    grid-template-columns: 1fr 0.55fr;
+    gap: 10px;
+    margin-top: 2px;
+}
+
+.btn {
+    min-height: 46px;
+    border-radius: 10px;
+}
+
+.btn-primary {
+    margin-bottom: 0;
+    background: linear-gradient(135deg, var(--primary-light), var(--primary-color));
+    box-shadow: 0 8px 18px rgba(25, 135, 84, 0.18);
+}
+
+.btn-primary:hover {
+    box-shadow: 0 12px 24px rgba(25, 135, 84, 0.24);
+}
+
+.btn-secondary {
+    border: 1px solid #dde7e1;
+}
+
+.results-panel {
+    gap: 16px;
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    overflow: visible;
+}
+
+.result-section {
+    overflow: hidden;
+}
+
+.result-card {
+    margin: 16px;
+    border: 1px solid #e1ebe5;
+    border-radius: 14px;
+}
+
+.result-card.success {
+    margin: 16px;
+    background: linear-gradient(145deg, #ffffff 0%, #f1faf5 100%);
+}
+
+.triage-header {
+    margin-bottom: 18px;
+}
+
+.patient-badge,
+.triage-badge {
+    border: 1px solid #e1ebe5;
+}
+
+.main-prediction {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    align-items: center;
+    gap: 18px;
+    padding: 18px;
+    border: 1px solid #deebe4;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.82);
+    border-bottom: 1px solid #deebe4;
+}
+
+.disease-name {
+    text-align: left;
+}
+
+.disease-name h2 {
+    font-size: clamp(1.25rem, 3vw, 1.65rem);
+}
+
+.confidence {
+    text-align: left;
+}
+
+.alternatives li,
+.info-item {
+    border: 1px solid #edf2ef;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(21, 74, 47, 0.025);
+}
+
+.diagnostic-card {
+    margin: 16px;
+    padding: 14px;
+    border: 1px solid #e1ebe5;
+    border-radius: 14px;
+}
+
+.filter-section {
+    padding: 16px !important;
+    border: 1px solid #e1ebe5;
+    border-radius: 14px;
+    background: #fbfdfc !important;
+}
+
+.queue-section {
+    margin-top: 20px;
+    padding: 0 20px 20px;
+}
+
+.queue-section .panel-header {
+    margin: 0 -20px 16px;
+    padding: 14px 20px;
+    background: linear-gradient(135deg, #f7fcf9, #edf8f2);
+    border-radius: 18px 18px 0 0;
+}
+
+.queue-item {
+    border: 1px solid #e3ebe6;
+    border-left-width: 4px;
+    border-radius: 12px;
+    background: #fbfdfc;
+}
+
+.queue-item.urgent {
+    border-color: #fecaca;
+    border-left-color: var(--danger-color);
+}
+
+.queue-count {
+    border-radius: 999px;
+    background: var(--primary-dark);
+}
+
+.doctor-card {
+    border: 1px solid #e1ebe5;
+    border-radius: 14px;
+    box-shadow: 0 8px 24px rgba(21, 74, 47, 0.055);
+}
+
+@media (max-width: 640px) {
+    .main-content {
+        padding-top: 20px;
+    }
+
+    .mode-toggle {
+        max-width: none;
+    }
+
+    .mode-btn {
+        padding: 10px;
+        font-size: 0.82rem;
+    }
+
+    .patient-form,
+    .queue-section {
+        padding: 16px;
+    }
+
+    .form-actions,
+    .main-prediction {
+        grid-template-columns: 1fr;
+    }
+
+    .symptom-grid {
+        grid-template-columns: 1fr 1fr;
     }
 }
